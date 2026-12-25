@@ -31,6 +31,7 @@
     "db:seed": "bun prisma/seed.ts",
     "db:seed-demo": "bun prisma/seed-demo.ts",
     "db:setup-demo": "bun run db:push && bun run db:seed-demo",
+    "db:find": "node scripts/find-db.mjs --write",
     "db:wal": "node scripts/sqlite-wal.mjs",
     "db:backup": "node scripts/sqlite-backup.mjs",
     "test": "bun test",
