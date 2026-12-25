@@ -61,6 +61,12 @@ if (dbPath) {
 const url = `file:${dbPath}`;
 console.log(`DATABASE_URL=${url}`);
 
+// Stale schema => Prisma P2022 => "Database error" on /api/auth. Sync is non-destructive (no --accept-data-loss; fails instead).
+if (!process.argv.includes('--no-sync')) {
+  const s = spawnSync('npx', ['prisma', 'db', 'push', '--skip-generate'], { cwd: root, stdio: 'inherit', env: { ...process.env, DATABASE_URL: url } });
+  if (s.status !== 0) { console.error('Schema sync failed'); process.exit(1); }
+}
+
 if (process.argv.includes('--write')) {
   const cur = existsSync(envFile) ? readFileSync(envFile, 'utf8') : '';
   const next = /^DATABASE_URL=/m.test(cur)
